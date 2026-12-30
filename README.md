@@ -7,6 +7,21 @@ Web estática (HTML + CSS + JavaScript puro, sin instalar nada). Diseño oscuro 
 - Opción rápida: abre `index.html` con doble clic en tu navegador.
 - Opción local con servidor: desde esta carpeta ejecuta `python -m http.server 8000` y entra en `http://localhost:8000`.
 
+## Publicación en GitHub Pages
+
+- **Web pública**: https://danielcoboreinoso.github.io/guiodan/
+- **Repositorio**: https://github.com/danielcoboreinoso/guiodan (rama `main`).
+- Se publica automáticamente mediante **GitHub Actions** (`.github/workflows/deploy-pages.yml`) cada vez que se hace `git push` a `main`. No usa el constructor legacy de Pages.
+- Para publicar cambios futuros desde esta carpeta:
+
+  ```bash
+  git add -A
+  git commit -m "Describe el cambio"
+  git push
+  ```
+
+  En unos 30–60 segundos los cambios estarán visibles en la URL pública (seguimiento en la pestaña **Actions** del repositorio).
+
 ## Páginas
 
 | Archivo | Contenido |
