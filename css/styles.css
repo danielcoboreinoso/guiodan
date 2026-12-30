@@ -683,10 +683,12 @@ button { font: inherit; }
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 10px 24px;
   color: #77746f;
   font-size: 12px;
 }
+.visitor-counter { color: var(--muted); font-size: 14px; }
+.visitor-counter strong { color: var(--gold); font-weight: 700; }
 
 /* ---------- Imágenes y visor ---------- */
 

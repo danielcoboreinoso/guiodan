@@ -279,6 +279,33 @@ document.addEventListener('DOMContentLoaded', function () {
     if (targets.indexOf(page) !== -1) link.classList.add('is-active');
   });
 
+  // Contador de visitas: suma +1 al entrar en Inicio; en el resto solo muestra el total
+  var visitorCounts = document.querySelectorAll('[data-visitor-count]');
+  if (visitorCounts.length && typeof fetch === 'function') {
+    var counterNs = window.GUIODAN_COUNTER_NAMESPACE || 'guiodan_web';
+    var counterKey = window.GUIODAN_COUNTER_KEY || 'visitas_totales';
+    var isHome = page === 'index.html';
+    var counterUrl = 'https://abacus.jasoncameron.dev/' + (isHome ? 'hit' : 'get') + '/' + counterNs + '/' + counterKey;
+    var lastCount = -1;
+
+    fetch(counterUrl, { cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404 && !isHome) return { value: 0 };
+        if (!res.ok) throw new Error('Counter unavailable');
+        return res.json();
+      })
+      .then(function (data) {
+        var value = Number(data && data.value);
+        if (isNaN(value) || value < lastCount) return;
+        lastCount = value;
+        var formatted = value.toLocaleString('es-ES');
+        visitorCounts.forEach(function (el) { el.textContent = formatted; });
+      })
+      .catch(function () {
+        visitorCounts.forEach(function (el) { el.textContent = '—'; });
+      });
+  }
+
   // Entrada suave de las secciones al hacer scroll
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && reveals.length) {

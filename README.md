@@ -7,6 +7,11 @@ Web estática (HTML + CSS + JavaScript puro, sin instalar nada). Diseño oscuro 
 - Opción rápida: abre `index.html` con doble clic en tu navegador.
 - Opción local con servidor: desde esta carpeta ejecuta `python -m http.server 8000` y entra en `http://localhost:8000`.
 
+## Flujo de trabajo: local primero, publicar solo cuando Daniel lo indique
+
+- Todos los cambios de código, textos, imágenes o PDF se hacen **solo en local** (en esta carpeta), sin `git commit` ni `git push`.
+- **Nunca se sube nada a GitHub** hasta que Daniel diga explícitamente **«súbelos a GitHub Pages»** (o equivalente). Solo entonces se ejecuta `git add -A`, `git commit` y `git push`.
+
 ## Publicación en GitHub Pages
 
 - **Web pública**: https://danielcoboreinoso.github.io/guiodan/
@@ -21,6 +26,13 @@ Web estática (HTML + CSS + JavaScript puro, sin instalar nada). Diseño oscuro 
   ```
 
   En unos 30–60 segundos los cambios estarán visibles en la URL pública (seguimiento en la pestaña **Actions** del repositorio).
+
+## Contador de visitas
+
+- Visible en el pie de página de todas las páginas (`<span class="visitor-counter">` junto a «Escrito en Madrid», actualizado por `[data-visitor-count]` en `js/main.js`).
+- Usa el servicio externo gratuito **Abacus** (`https://abacus.jasoncameron.dev`), sin claves, con contador `guiodan_web` y clave `visitas_totales`.
+- **Incrementa +1 (`/hit/`) solo al entrar en Inicio (`index.html`, incluida la raíz `/guiodan/`)**, aunque la misma persona recargue varias veces. En las demás páginas llama a `/get/` (solo lectura, no suma).
+- Si el servicio falla o devuelve error, el contador muestra `—` sin afectar al resto de la web. Se carga con `cache: 'no-store'`.
 
 ## Páginas
 
