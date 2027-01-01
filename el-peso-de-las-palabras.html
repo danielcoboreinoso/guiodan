@@ -77,8 +77,9 @@
             <span class="kicker">Sinopsis</span>
             <p>Tras ver su manuscrito poético rechazado en una editorial comercial por no resultar «ligero» ni apto para redes sociales, Lucía (28) estalla de rabia y arroja sus páginas a una papelera, sintiendo que su trabajo de tres años no vale nada. Tomás (24), un joven que presencia el gesto, rescata el manuscrito manchado de café y queda cautivado por la verdad de esos versos, aunque su primer intento de devolvérselo choca con el rechazo frontal de Lucía. Convencido del valor de la obra, Tomás lleva el texto a su padre, Manuel (55), director de la editorial «El Olmo», que atraviesa graves apuros económicos y está presionado por las deudas y por su mujer, Matilde (53). Al leer las primeras páginas, Manuel recupera la pasión editorial que creía perdida y, tras vencer las reticencias de Lucía —quien además sufre la frialdad y la traición de su pareja, Antonio—, le ofrece un contrato profesional. Con el libro ya publicado bajo el título Donde mueren los silencios y convertido en un éxito, Lucía y Tomás inician una relación, pero la admiración de Manuel hacia la escritora se transforma en una fijación posesiva y fuera de lugar. Una cena tensa y una dedicatoria descubierta por Matilde hacen estallar la crisis: Matilde se marcha dejando su alianza sobre el libro, Tomás rompe con su padre y Lucía corta el contacto apagando su teléfono. En la noche más oscura del despacho de «El Olmo», con la editorial al borde del abismo y su familia rota, Manuel llega a un punto límite frente a la ventana abierta justo cuando Lucía aparece para devolver su copia del contrato. Allí se produce el giro decisivo: Lucía rechaza la oferta comercial de la competencia, mantiene su compromiso con el libro y revela que espera un hijo de Tomás, abriendo una grieta inesperada para empezar de nuevo y reconstruir lo que parecía perdido.</p>
 
-            <div class="detail-cast">
+            <div class="detail-cast detail-actions">
               <button class="btn btn-ghost cast-trigger cast-trigger--ficha" type="button" data-cast="cast-modal" aria-haspopup="dialog">Personajes <span aria-hidden="true">↗</span></button>
+              <button class="btn btn-primary download-trigger" type="button" data-download="download-modal" data-download-pdf="pdf/El Peso de Las Palabras.pdf" data-download-index="5" data-download-format="F" aria-haspopup="dialog">Descargar guion <span aria-hidden="true">↓</span></button>
             </div>
 
             <div class="pager">
@@ -137,6 +138,23 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <div class="lightbox lightbox--cast" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="download-title" hidden>
+    <button class="lightbox-close" type="button" aria-label="Cerrar descarga">×</button>
+    <div class="cast-panel download-panel">
+      <span class="kicker">Descarga</span>
+      <h2 id="download-title">Descargar guion de El Peso de las Palabras</h2>
+      <p class="download-copy">Introduce la clave para descargar el PDF. Tienes <strong id="download-attempts">3</strong> intentos.</p>
+      <form id="download-form" class="download-form" novalidate>
+        <label class="download-label" for="download-key">Clave</label>
+        <div class="download-row">
+          <input class="download-input" id="download-key" name="download-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="download-feedback">
+          <button class="btn btn-primary download-submit" type="submit">Validar</button>
+        </div>
+        <p class="download-feedback" id="download-feedback" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </body>
