@@ -77,8 +77,9 @@
             <span class="kicker">Sinopsis</span>
             <p>En Nochevieja, mientras Marcos parte en vuelo y Laura queda en casa con su hijo Diego y el peso de las rutinas y tensiones familiares, un pasajero desesperado desata una amenaza a bordo que pone a prueba a quienes viajan en el avión, entrelazando el miedo y los secretos ocultos de los personajes.</p>
 
-            <div class="detail-cast">
+            <div class="detail-cast detail-actions">
               <button class="btn btn-ghost cast-trigger cast-trigger--ficha" type="button" data-cast="cast-modal" aria-haspopup="dialog">Personajes <span aria-hidden="true">↗</span></button>
+              <button class="btn btn-primary download-trigger" type="button" data-download="download-modal" data-download-pdf="pdf/Cenizas de NocheVieja.pdf" data-download-index="2" data-download-format="F" aria-haspopup="dialog">Descargar guion <span aria-hidden="true">↓</span></button>
             </div>
 
             <div class="pager">
@@ -137,6 +138,23 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <div class="lightbox lightbox--cast" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="download-title" hidden>
+    <button class="lightbox-close" type="button" aria-label="Cerrar descarga">×</button>
+    <div class="cast-panel download-panel">
+      <span class="kicker">Descarga</span>
+      <h2 id="download-title">Descargar guion de Cenizas de Nochevieja</h2>
+      <p class="download-copy">Introduce la clave para descargar el PDF. Tienes <strong id="download-attempts">3</strong> intentos.</p>
+      <form id="download-form" class="download-form" novalidate>
+        <label class="download-label" for="download-key">Clave</label>
+        <div class="download-row">
+          <input class="download-input" id="download-key" name="download-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="download-feedback">
+          <button class="btn btn-primary download-submit" type="submit">Validar</button>
+        </div>
+        <p class="download-feedback" id="download-feedback" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </body>
