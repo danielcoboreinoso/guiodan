@@ -78,8 +78,9 @@
             <p>En su gabinete psicológico, la Srta. Flores atiende a distintos pacientes mientras lidia con el desgaste de su profesión y con las inquietudes que le genera un caso concreto, Amador.</p>
             <p>Cuando una conversación en la consulta se vuelve crítica y termina con la muerte de Amador tras caer por la ventana, el suceso desencadena una investigación policial y una serie de sospechas cruzadas. A medida que emergen testimonios, desconfianzas y pistas inesperadas, la frontera entre lo que se dice y lo que se oculta se vuelve cada vez más difícil de precisar.</p>
 
-            <div class="detail-cast">
+            <div class="detail-cast detail-actions">
               <button class="btn btn-ghost cast-trigger cast-trigger--ficha" type="button" data-cast="cast-modal" aria-haspopup="dialog">Personajes <span aria-hidden="true">↗</span></button>
+              <button class="btn btn-primary download-trigger" type="button" data-download="download-modal" data-download-pdf="pdf/La Mentira del Espejo.pdf" data-download-index="9" data-download-format="F" aria-haspopup="dialog">Descargar guion <span aria-hidden="true">↓</span></button>
             </div>
 
             <div class="pager">
@@ -151,6 +152,23 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <div class="lightbox lightbox--cast" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="download-title" hidden>
+    <button class="lightbox-close" type="button" aria-label="Cerrar descarga">×</button>
+    <div class="cast-panel download-panel">
+      <span class="kicker">Descarga</span>
+      <h2 id="download-title">Descargar guion de La Mentira del Espejo</h2>
+      <p class="download-copy">Introduce la clave para descargar el PDF. Tienes <strong id="download-attempts">3</strong> intentos.</p>
+      <form id="download-form" class="download-form" novalidate>
+        <label class="download-label" for="download-key">Clave</label>
+        <div class="download-row">
+          <input class="download-input" id="download-key" name="download-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="download-feedback">
+          <button class="btn btn-primary download-submit" type="submit">Validar</button>
+        </div>
+        <p class="download-feedback" id="download-feedback" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </body>
